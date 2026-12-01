@@ -6,6 +6,7 @@ import { authClient } from "@/lib/auth-client";
 import { registerCustomerInterest } from "@/app/actions";
 import { checkAddressDetails, type AddressDetails as CustomerDetails } from "@/lib/validate";
 import { Field, Input } from "@/components/ui";
+import { PasswordInput } from "@/components/password-input";
 import { portals, type Portal } from "@/lib/portals";
 
 const btn = "rounded-lg bg-primary px-6 py-3 font-bold text-ink hover:bg-mint disabled:opacity-60";
@@ -39,7 +40,7 @@ export function SignInForm({ portal }: { portal: Portal }) {
   return (
     <form onSubmit={onSubmit} className="grid max-w-md gap-4" aria-label={`${cfg.label} sign in`}>
       <Field label="Email"><Input type="email" name="email" required autoComplete="email" /></Field>
-      <Field label="Password"><Input type="password" name="password" required autoComplete="current-password" /></Field>
+      <Field label="Password"><PasswordInput name="password" required autoComplete="current-password" /></Field>
       {error && <p role="alert" className={errCls}>{error}</p>}
       <button disabled={pending} className={btn}>{pending ? "Signing in…" : "Sign in"}</button>
       {cfg.signUp && <p className="text-sm text-muted">No account yet? <Link className="text-primary-dark underline" href={cfg.signUp}>Create one</Link></p>}
@@ -79,8 +80,8 @@ export function SignUpForm({ portal, withAddress = false }: { portal: Exclude<Po
     <form onSubmit={onSubmit} className="grid max-w-md gap-4" aria-label={`${cfg.label} sign up`}>
       <Field label="Full name"><Input name="name" required autoComplete="name" maxLength={120} /></Field>
       <Field label="Email"><Input type="email" name="email" required autoComplete="email" /></Field>
-      <Field label="Password (at least 10 characters)"><Input type="password" name="password" required minLength={10} autoComplete="new-password" /></Field>
-      <Field label="Repeat password"><Input type="password" name="confirm" required minLength={10} autoComplete="new-password" /></Field>
+      <Field label="Password (at least 10 characters)"><PasswordInput name="password" required minLength={10} autoComplete="new-password" /></Field>
+      <Field label="Repeat password"><PasswordInput name="confirm" required minLength={10} autoComplete="new-password" /></Field>
       {withAddress && (
         <>
           <Field label="Phone number"><Input type="tel" name="phone" required placeholder="06 12345678" pattern="[+0-9()\s\-]{8,20}" autoComplete="tel" /></Field>
