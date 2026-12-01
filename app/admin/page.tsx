@@ -109,6 +109,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
               </Link>
             ))}
           </div>
+          <div className="mb-4"><Link href="/admin/cleaners/new" className="inline-block rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-ink-deep hover:bg-mint">+ Add a cleaner</Link></div>
           {apps.length === 0 && <p className="text-muted">No applications here yet.</p>}
           <div className="grid gap-4">
             {apps.map(a => (
@@ -208,7 +209,7 @@ async function NeedsAttention() {
       (select count(*) from public.cleaner_applications where status = 'new')::int as new_apps`)).rows[0];
   const items = [
     { n: n.no_cleaner, text: "requests with no cleaner", action: "Assign a cleaner", href: "/admin?tab=requests&rstatus=no_cleaner" },
-    { n: n.declined, text: "requests the cleaner declined", action: "Reassign", href: "/admin?tab=requests&rstatus=cleaner_declined" },
+    { n: n.declined, text: "requests the cleaner declined", action: "See declined requests", href: "/admin?tab=requests&rstatus=cleaner_declined" },
     { n: n.unanswered, text: "requests waiting for the cleaner to answer", action: "Call the cleaner", href: "/admin?tab=requests&rstatus=cleaner_pending" },
     { n: n.unpaid, text: "requests waiting for the first payment", action: "See who has not paid", href: "/admin?tab=requests&rstatus=awaiting_payment" },
     { n: n.past_due, text: "overdue memberships", action: "Open customers", href: "/admin?tab=waitlist" },

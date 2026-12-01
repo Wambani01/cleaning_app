@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { createRequest, type FormState } from "@/app/customer/actions";
 import { Field, inputClass } from "@/components/ui";
 import { BATHROOM_OPTIONS, BEDROOM_OPTIONS, MAX_WINDOWS, PROPERTY_TYPES, TASKS, checkDetails } from "@/lib/request-details";
@@ -35,15 +35,23 @@ export function RequestForm({ defaults, quick, today, min, max, adminCustomerId,
   const [tasks, setTasks] = useState<string[]>([]);
   const toggle = (id: string) => setTasks(t => (t.includes(id) ? t.filter(x => x !== id) : [...t, id]));
 
+  // React clears a form after a server action finishes, even when the server refused it. So the action is sent by hand
+  // (the typed answers stay when something goes wrong) and the form is cleared only after a request was accepted.
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => { if (state.ok) { formRef.current?.reset(); setTasks([]); } }, [state]);
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    const input = parseRequestForm(new FormData(e.currentTarget));
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const input = parseRequestForm(data);
     const problem = checkRequest(input.date, input.time, input.hours, today) || checkDetails(input.details);
-    if (problem) { e.preventDefault(); setLocal(problem); } else setLocal("");
+    if (problem) { setLocal(problem); return; }
+    setLocal("");
+    startTransition(() => action(data));
   }
   const msg = local || state.message, good = !local && state.ok;
 
   return (
-    <form action={action} onSubmit={onSubmit} className="grid gap-5" aria-label="Request a cleaning">
+    <form ref={formRef} onSubmit={onSubmit} className="grid gap-5" aria-label="Request a cleaning">
       {adminCustomerId && <input type="hidden" name="waitlistId" value={adminCustomerId} />}
 
       <Section n={1} title="When do you need the cleaner?" hint="Pick a date, a start time, and how many hours you need.">

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
 import { Field, Input, inputClass } from "@/components/ui";
 import { submitApplication, type FormState } from "@/app/actions";
 
@@ -30,7 +30,7 @@ export function ApplicationForm() {
   const [state, action, pending] = useActionState(submitApplication, initial);
   if (state.ok) return <Status state={state} />;
   return (
-    <form action={action} className="grid max-w-lg gap-4" aria-label="Cleaner application">
+    <form onSubmit={e => { e.preventDefault(); const data = new FormData(e.currentTarget); startTransition(() => action(data)); }} className="grid max-w-lg gap-4" aria-label="Cleaner application">
       <Honeypot />
       <Field label="Full name"><Input name="name" required maxLength={120} /></Field>
       <Field label="Email"><Input type="email" name="email" required maxLength={200} /></Field>

@@ -7,6 +7,9 @@ import { requireAdmin } from "@/lib/admin";
 import { STATUSES } from "@/lib/statuses";
 import { todayAmsterdam } from "@/lib/scheduling";
 import { ACCEPT_SQL, DECLINE_SQL } from "@/lib/requests";
+import { checkAddressDetails, tidyPostcode } from "@/lib/validate";
+import type { FormState } from "@/app/actions";
+export type AddCleanerState = FormState & { values?: Record<string, string> };
 
 
 export async function updateApplication(formData: FormData) {
@@ -165,4 +168,36 @@ export async function processDue() {
   const r = await processDuePayments(admin.user.email);
   refreshAll();
   backTo("/admin?tab=payments", `Processed due payments (test mode): ${r.charged} charged, ${r.failed} failed, ${r.skipped} skipped (no saved card).`);
+}
+
+/**
+ * Admin adds a cleaner by hand (for example after meeting them, or a phone call). The cleaner is stored like an applicant,
+ * with the chosen status, so they can be assigned to customers. When they later create a cleaner account with the same
+ * email address, the account is linked to this record automatically.
+ */
+export async function addCleaner(_p: AddCleanerState, f: FormData): Promise<AddCleanerState> {
+  const admin = await requireAdmin();
+  if (!admin) return { ok: false, message: "Not allowed." };
+  const fail = (message: string): AddCleanerState => ({ ok: false, message, values: Object.fromEntries([...f.entries()].filter(([, v]) => typeof v === "string").map(([k, v]) => [k, String(v).slice(0, 4000)])) });
+  const t = (k: string, max = 2000) => String(f.get(k) ?? "").trim().slice(0, max);
+  const name = t("name", 120), email = t("email", 200).toLowerCase(), status = t("status", 30);
+  if (name.length < 2) return fail("Please enter the cleaner's full name.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.");
+  if (!(STATUSES as readonly string[]).includes(status)) return fail("Please choose a status.");
+  const d = { phone: t("phone", 40), street: t("street", 120), houseNumber: t("houseNumber", 5), houseNumberAddition: t("houseNumberAddition", 10), postcode: t("postcode", 7), city: t("city", 80) };
+  const problem = checkAddressDetails(d);
+  if (problem) return fail(problem);
+  if (t("area", 80).length < 2) return fail("Please enter the area the cleaner works in, for example Centrum.");
+  if (f.get("permission") !== "on") return fail("Please confirm that the cleaner agreed to us storing their details.");
+  try {
+    if ((await pool.query("select 1 from public.cleaner_applications where lower(email) = $1", [email])).rowCount)
+      return fail("A cleaner with this email address already exists. Search for them in the cleaner list instead.");
+    await pool.query(
+      `insert into public.cleaner_applications (full_name, email, phone, street, house_number, house_number_addition, postcode, city, area, availability, experience, consent, status, notes)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,true,$12,$13)`,
+      [name, email, d.phone, d.street, d.houseNumber, d.houseNumberAddition || null, tidyPostcode(d.postcode), d.city, t("area", 80), t("availability") || null, t("exp") || null, status,
+       [`Added by admin ${admin.user.email} on ${todayAmsterdam()}.`, t("notes", 4000)].filter(Boolean).join(" ")]);
+  } catch (e) { console.error("addCleaner failed", e instanceof Error ? e.message : e); return fail("Something went wrong on our side. Please try again."); }
+  revalidatePath("/admin", "layout");
+  redirect(`/admin?tab=applications&status=${status}&msg=${encodeURIComponent(`${name} was added${status === "approved" ? ". You can now assign them to customers." : "."}`)}`);
 }
