@@ -25,7 +25,11 @@ export const auth = betterAuth({
         before: async user => {
           // Nobody can create an admin through sign-up, whatever they send. Admins are promoted in the database.
           const role = (user as { role?: string }).role;
-          return { data: { ...user, role: role === "cleaner" ? "cleaner" : "customer" } };
+          // Only emails on the owner's ADMIN_EMAILS list (an environment variable set in Vercel) become admins, and only when
+          // the account is created. Remove the variable again once the admin has signed up.
+          const allowed = (process.env.ADMIN_EMAILS ?? "").split(",").map(e => e.trim().toLowerCase()).filter(Boolean);
+          const isAdmin = allowed.includes(String((user as { email?: string }).email ?? "").toLowerCase());
+          return { data: { ...user, role: isAdmin ? "admin" : role === "cleaner" ? "cleaner" : "customer" } };
         },
       },
       update: {
