@@ -41,8 +41,7 @@ export default function Home() {
         text={`Create a free account and set your regular cleaning day. You pay the ${price} membership only when you make your first cleaning request, then ${hourlyRate} per hour of cleaning.`}
         footer={<ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85">{["Free to sign up", "Backup cleaner included", "Breakage cover", "Checked cleaners"].map(t => <li key={t} className="flex items-center gap-2"><BadgeCheck size={16} className="text-mint" aria-hidden="true" />{t}</li>)}</ul>}
       >
-        <ButtonLink href="/join">Create free account</ButtonLink>
-        <ButtonLink href="/apply" variant="ghost">I&apos;m a cleaner</ButtonLink>
+        <ButtonLink href="/join">I need a regular cleaning</ButtonLink>
       </Hero>
 
       {/* Two journeys, one glance */}
