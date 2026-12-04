@@ -60,7 +60,7 @@ export default async function CleanerPage({ params }: { params: Promise<{ id: st
           </Section>
         </div>
         <div className="grid content-start gap-6">
-          <Section title={`Customers (${customers.length})`} flush>
+          <Section title={`Customers (${customers.length})`} flush tone="sage">
             {customers.length === 0 ? <EmptyState title="No customers yet" description={a.status === "approved" ? "Assign this cleaner from a customer's page." : "Approve this cleaner before assigning customers."} /> : (
               <ul className="divide-y divide-adm-line">{customers.map(c => <li key={c.id}><Link href={`/admin/customers/${c.id}`} className="flex min-h-12 items-center justify-between gap-3 px-5 py-2.5 text-sm hover:bg-adm-hover"><span>{c.name}<span className="block text-xs text-adm-text-2">{c.regular ? "Regular cleaner" : "Backup cleaner"}</span></span><MembershipBadge status={c.membership} /></Link></li>)}</ul>
             )}

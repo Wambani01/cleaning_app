@@ -33,7 +33,7 @@ export function DataTable<T>({ columns, rows, rowKey, rowHref, mobile, sort, dir
                 const on = c.sort && c.sort === sort;
                 return (
                   <th key={c.key} scope="col" aria-sort={on ? (dir === "asc" ? "ascending" : "descending") : undefined}
-                    className={`h-10 border-b border-adm-line bg-adm-bg px-4 text-xs font-semibold uppercase tracking-wide text-adm-text-2 first:pl-5 ${c.hideBelow === "xl" ? "max-xl:hidden" : c.hideBelow ? "max-lg:hidden" : ""} ${c.className ?? ""}`}>
+                    className={`h-10 border-b border-adm-line bg-adm-sage-2 px-4 text-xs font-semibold uppercase tracking-wide text-adm-text-2 first:pl-5 ${c.hideBelow === "xl" ? "max-xl:hidden" : c.hideBelow ? "max-lg:hidden" : ""} ${c.className ?? ""}`}>
                     {c.sort && sortHref ? (
                       <Link href={sortHref(c.sort)} className="inline-flex items-center gap-1 rounded hover:text-ink">
                         {c.header}{on ? (dir === "asc" ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" />) : null}
@@ -42,7 +42,7 @@ export function DataTable<T>({ columns, rows, rowKey, rowHref, mobile, sort, dir
                   </th>
                 );
               })}
-              <th scope="col" className="h-10 w-10 border-b border-adm-line bg-adm-bg"><span className="sr-only">Open</span></th>
+              <th scope="col" className="h-10 w-10 border-b border-adm-line bg-adm-sage-2"><span className="sr-only">Open</span></th>
             </tr>
           </thead>
           <tbody>

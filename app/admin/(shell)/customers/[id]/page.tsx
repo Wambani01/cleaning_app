@@ -60,7 +60,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
             ]} />
           </Section>
 
-          <Section title="Regular schedule">
+          <Section title="Regular schedule" tone="ivory">
             {schedule ? <p className="text-sm">{FREQUENCIES[schedule.frequency]} on <b>{WEEKDAYS[schedule.weekday - 1]}s</b> at <b>{schedule.start_time}</b>, {formatHours(schedule.hours)}.</p> : <p className="text-sm text-adm-text-2">No regular schedule set.</p>}
           </Section>
 
@@ -78,7 +78,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
         </div>
 
         <div className="grid content-start gap-6">
-          <Section title="Cleaner assignment" action={<Button href={`${here}?panel=assign`} size="sm" icon={UserRoundCog}>{asg ? "Change" : "Assign"}</Button>}>
+          <Section title="Cleaner assignment" tone="sage" action={<Button href={`${here}?panel=assign`} size="sm" icon={UserRoundCog}>{asg ? "Change" : "Assign"}</Button>}>
             {!asg ? <div className="grid gap-2"><StatusBadge tone="amber">Not assigned</StatusBadge><p className="text-[13px] text-adm-text-2">No regular cleaner yet. Choose one from the approved cleaners.</p></div> : (
               <div className="grid gap-3 text-sm">
                 <div><p className="text-xs font-medium text-adm-text-2">Regular cleaner</p><p className="font-semibold"><Link className="text-primary-deep hover:underline" href={`/admin/cleaners/${asg.regular_cleaner_id}`}>{asg.regular_name}</Link> <span className="font-normal text-adm-text-2">· {asg.regular_area}</span></p></div>
@@ -91,7 +91,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
             )}
           </Section>
 
-          <Section title="Membership">
+          <Section title="Membership" tone="ivory">
             <div className="grid gap-3 text-sm">
               <div><MembershipBadge status={membership.status} /></div>
               {membership.status === "active" ? <p>Started {membership.started_on ? longDate(membership.started_on) : "-"}. Next payment due <b>{membership.next_billing_date ? longDate(membership.next_billing_date) : "-"}</b>. It renews {BILLING_PERIOD_DAYS} days after each payment.</p>

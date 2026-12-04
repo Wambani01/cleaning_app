@@ -17,18 +17,28 @@
   --color-line: #e6e1d8;
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-heading: "Fraunces Variable", Georgia, serif;
-  /* Admin (back office) tokens. Built on the brand colours above. */
-  --color-adm-bg: #f6f8f9;
-  --color-adm-line: #e2e8eb;
-  --color-adm-line-strong: #cbd5da;
-  --color-adm-text-2: #546468;
-  --color-adm-hover: #f0f4f5;
-  --color-tone-grey-bg: #eef1f3; --color-tone-grey-fg: #44545a;
-  --color-tone-blue-bg: #e6f0fb; --color-tone-blue-fg: #1b4b8a;
-  --color-tone-amber-bg: #fcf1d6; --color-tone-amber-fg: #7a4f00;
-  --color-tone-green-bg: #e1f4e8; --color-tone-green-fg: #17623a;
-  --color-tone-red-bg: #fde7e4; --color-tone-red-fg: #9b2418;
-  --shadow-adm: 0 1px 2px rgba(16, 32, 31, 0.06);
+  /* Admin (back office) tokens. Extend the brand colours with a calm sage, butter and ivory family. */
+  --color-adm-bg: #f5f6ee;            /* page background: warm ivory with a hint of sage */
+  --color-adm-surface-2: #fafaf5;     /* secondary surface: toolbars, secondary sections */
+  --color-adm-sage: #e5efe5;          /* sidebar, selected summary panels */
+  --color-adm-sage-2: #f0f5ee;        /* table headers, pale green panels */
+  --color-adm-sage-accent: #b9d0b5;   /* highlights and accents */
+  --color-adm-active: #cfe1ca;        /* active navigation item */
+  --color-adm-sage-line: #d3e1d0;
+  --color-adm-butter: #faf5e5;        /* attention panels, pale butter tiles */
+  --color-adm-yellow: #f5ebcb;        /* attention accents */
+  --color-adm-yellow-line: #eadfb6;
+  --color-adm-line: #e3e6dd;
+  --color-adm-line-strong: #cdd3c6;
+  --color-adm-text-2: #4f5f59;
+  --color-adm-hover: #edf3ea;         /* hover on rows and secondary buttons */
+  /* Status colours: lightly tinted backgrounds, dark readable text (AA). */
+  --color-tone-grey-bg: #ebeee7; --color-tone-grey-fg: #424f49;
+  --color-tone-blue-bg: #e3edf7; --color-tone-blue-fg: #1b4a82;
+  --color-tone-amber-bg: #f5ebcb; --color-tone-amber-fg: #6b4700;
+  --color-tone-green-bg: #dcebd9; --color-tone-green-fg: #1d5a2d;
+  --color-tone-red-bg: #f9e2de; --color-tone-red-fg: #922519;
+  --shadow-adm: 0 1px 2px rgba(16, 32, 31, 0.05);
   --shadow-adm-lg: 0 12px 40px -8px rgba(4, 38, 44, 0.28);
   --shadow-card: 0 1px 2px rgba(4, 38, 44, 0.04), 0 12px 32px -12px rgba(4, 38, 44, 0.18);
 }

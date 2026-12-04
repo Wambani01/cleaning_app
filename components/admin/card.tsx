@@ -1,15 +1,24 @@
 import type { ReactNode } from "react";
 
+export type SurfaceTone = "white" | "ivory" | "sage" | "yellow";
+/** White for data-heavy surfaces, sage for summaries, ivory for secondary sections, yellow for things that need attention. */
+const surface: Record<SurfaceTone, { box: string; line: string }> = {
+  white: { box: "bg-white border-adm-line", line: "border-adm-line" },
+  ivory: { box: "bg-adm-surface-2 border-adm-line", line: "border-adm-line" },
+  sage: { box: "bg-adm-sage-2 border-adm-sage-line", line: "border-adm-sage-line" },
+  yellow: { box: "bg-adm-butter border-adm-yellow-line", line: "border-adm-yellow-line" },
+};
+
 /** The one surface used for everything: white, subtle border, one shared shadow. */
-export function Card({ children, className = "", padded = true }: { children: ReactNode; className?: string; padded?: boolean }) {
-  return <div className={`rounded-xl border border-adm-line bg-white shadow-adm ${padded ? "p-5" : ""} ${className}`}>{children}</div>;
+export function Card({ children, className = "", padded = true, tone = "white" }: { children: ReactNode; className?: string; padded?: boolean; tone?: SurfaceTone }) {
+  return <div className={`rounded-xl border ${surface[tone].box} shadow-adm ${padded ? "p-5" : ""} ${className}`}>{children}</div>;
 }
 
 /** A titled block inside a page. Title row on top, content below. */
-export function Section({ title, description, action, children, className = "", flush = false, id }: { title: string; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; flush?: boolean; id?: string }) {
+export function Section({ title, description, action, children, className = "", flush = false, id, tone = "white" }: { tone?: SurfaceTone; title: string; description?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; flush?: boolean; id?: string }) {
   return (
-    <section aria-label={title} id={id} className={`rounded-xl border border-adm-line bg-white shadow-adm ${className}`}>
-      <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-adm-line px-5 py-3">
+    <section aria-label={title} id={id} className={`rounded-xl border ${surface[tone].box} shadow-adm ${className}`}>
+      <header className={`flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b ${surface[tone].line} px-5 py-3`}>
         <div>
           <h2 className="text-base font-semibold text-ink">{title}</h2>
           {description && <p className="text-[13px] text-adm-text-2">{description}</p>}

@@ -70,7 +70,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
             ]} />
           </Section>
 
-          <Section title="Customer" action={<Button href={`/admin/customers/${r.customer_id}`} size="sm">Open customer</Button>}>
+          <Section title="Customer" tone="ivory" action={<Button href={`/admin/customers/${r.customer_id}`} size="sm">Open customer</Button>}>
             <DetailList items={[
               { label: "Name", value: r.name },
               { label: "Email", value: <a className="text-primary-deep hover:underline" href={`mailto:${r.email}`}>{r.email}</a> },
@@ -96,7 +96,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
         </div>
 
         <div className="grid content-start gap-6">
-          <Section title="Cleaner" action={open && <Button href={`${here}?panel=reassign`} size="sm" icon={UserRoundCog}>{r.cleaner_id ? "Reassign" : "Assign"}</Button>}>
+          <Section title="Cleaner" tone="sage" action={open && <Button href={`${here}?panel=reassign`} size="sm" icon={UserRoundCog}>{r.cleaner_id ? "Reassign" : "Assign"}</Button>}>
             {r.cleaner_id && r.cleaner_response ? (
               <div className="grid gap-3">
                 <div><Link href={`/admin/cleaners/${r.cleaner_id}`} className="font-semibold text-primary-deep hover:underline">{r.cleaner_name}</Link><div className="mt-1.5"><ResponseBadge response={r.cleaner_response} /></div></div>
@@ -118,7 +118,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
             ) : <div className="grid gap-2"><StatusBadge tone="amber">No cleaner yet</StatusBadge><p className="text-[13px] text-adm-text-2">{open ? "Choose an approved cleaner. They are asked to accept this cleaning." : "This request is closed."}</p></div>}
           </Section>
 
-          <Section title="Payment">
+          <Section title="Payment" tone="ivory">
             <div className="grid gap-3">
               <div><MembershipBadge status={mem} /></div>
               {mem !== "active" && open ? (

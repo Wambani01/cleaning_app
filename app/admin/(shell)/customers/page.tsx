@@ -30,7 +30,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
     <>
       <PageHeader title="Customers" description="Everyone with an account, their membership and which cleaner looks after their home." />
       <Card padded={false}>
-        <div className="grid gap-3 border-b border-adm-line p-4">
+        <div className="grid gap-3 rounded-t-xl border-b border-adm-line bg-adm-surface-2 p-4">
           <SearchInput action={BASE} q={p.q} placeholder="Search name, email, phone or postcode" keep={p.filter !== "all" ? { filter: p.filter } : {}} />
           <FilterChips active={p.filter} filtered={filtered} clearHref={BASE} chips={CUSTOMER_FILTERS.map(f => ({ value: f, label: CUSTOMER_FILTER_LABEL[f], count: counts[f], href: href({ filter: f, page: 1 }) }))} />
         </div>

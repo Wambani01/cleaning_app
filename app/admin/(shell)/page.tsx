@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Banknote, CalendarCheck, CheckCircle2, Sparkles, UserPlus, Users, CreditCard, ClipboardList } from "lucide-react";
+import { Clock, Banknote, CalendarCheck, CheckCircle2, Sparkles, UserPlus, Users, CreditCard, ClipboardList } from "lucide-react";
 import { requirePortal } from "@/lib/admin";
 import { WrongPortal } from "@/components/wrong-portal";
 import { overview } from "@/lib/admin-queries";
@@ -62,19 +62,21 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       <PageHeader title="Overview" description="What is happening, what needs you, and what is coming up this week." actions={<><Button href="/admin/cleaners/new" icon={UserPlus} variant="secondary">Add a cleaner</Button></>} />
 
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <KpiTile label="Open requests" value={k.open_requests} icon={CalendarCheck} href="/admin/requests" />
-        <KpiTile label="Customers" value={k.customers} icon={Users} href="/admin/customers" />
-        <KpiTile label="Approved cleaners" value={k.cleaners} icon={Sparkles} href="/admin/cleaners?filter=approved" />
-        <KpiTile label="Collected this month" value={euro(k.collected)} icon={Banknote} href="/admin/payments" hint={k.collected_prev > 0 ? `${euro(k.collected_prev)} last month · test mode` : "Test mode"} />
+        <KpiTile label="Open requests" value={k.open_requests} icon={CalendarCheck} href="/admin/requests" tone="sage" />
+        <KpiTile label="Customers" value={k.customers} icon={Users} href="/admin/customers" tone="ivory" />
+        <KpiTile label="Approved cleaners" value={k.cleaners} icon={Sparkles} href="/admin/cleaners?filter=approved" tone="green" />
+        <KpiTile label="Collected this month" value={euro(k.collected)} icon={Banknote} href="/admin/payments" tone="butter" hint={k.collected_prev > 0 ? `${euro(k.collected_prev)} last month · test mode` : "Test mode"} />
       </div>
 
-      <Section title="Needs attention" description={tasks.length ? `${tasks.length} thing${tasks.length === 1 ? "" : "s"} waiting for you` : undefined} flush className="mb-6">
+      <Section title="Needs attention" description={tasks.length ? `${tasks.length} thing${tasks.length === 1 ? "" : "s"} waiting for you` : undefined} flush tone="yellow" className="mb-6">
         {tasks.length === 0 ? <EmptyState icon={CheckCircle2} title="All clear" description="Nothing is waiting for you right now." /> : (
           <ul className="divide-y divide-adm-line">
             {tasks.map(t => (
               <li key={t.text} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
-                <span className="w-20 shrink-0"><StatusBadge tone={prio[t.p].tone}>{prio[t.p].label}</StatusBadge></span>
-                <p className="min-w-0 flex-1 basis-56 text-sm"><b className="tabular-nums">{t.n}</b> {t.text}</p>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-adm-yellow text-tone-amber-fg"><Clock size={16} aria-hidden="true" /></span>
+                <span className="min-w-9 shrink-0 rounded-full bg-white/80 px-2 py-0.5 text-center text-sm font-bold tabular-nums text-tone-amber-fg ring-1 ring-adm-yellow-line">{t.n}</span>
+                <p className="min-w-0 flex-1 basis-56 text-sm text-ink">{t.text}</p>
+                <StatusBadge tone={prio[t.p].tone}>{prio[t.p].label}</StatusBadge>
                 <Button href={t.href} size="sm" variant="secondary">{t.action}</Button>
               </li>
             ))}
@@ -96,7 +98,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
             mobile={r => ({ title: `${r.today ? "Today" : formatDate(r.date, { weekday: "short", day: "numeric", month: "short" })} · ${r.time}`, subtitle: `${r.name} · ${r.cleaner_name ?? "No cleaner yet"}`, badge: <RequestBadge status={r.status} /> })} />
         </Section>
 
-        <Section title="Recent activity" description="Latest 10 events" flush>
+        <Section title="Recent activity" description="Latest 10 events" flush tone="ivory">
           {activity.length === 0 ? <EmptyState icon={ClipboardList} title="No activity yet" description="New customers, requests and payments will appear here." /> : (
             <ol className="divide-y divide-adm-line">
               {activity.map((a, i) => {
@@ -104,7 +106,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
                 return (
                   <li key={i}>
                     <Link href={a.href} className="flex min-h-12 items-start gap-3 px-5 py-2.5 hover:bg-adm-hover">
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-adm-bg text-adm-text-2"><Icon size={14} aria-hidden="true" /></span>
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-adm-sage text-primary-deep"><Icon size={14} aria-hidden="true" /></span>
                       <span className="min-w-0"><span className="block text-sm text-ink">{m.text(a)}</span><span className="block text-xs text-adm-text-2">{fmtAt(a.at)}</span></span>
                     </Link>
                   </li>

@@ -16,9 +16,11 @@ import { Search } from "lucide-react";
 export const metadata = { title: "Style guide", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-const colours = [
-  ["primary-deep", "#076170", "Primary buttons, active chips"], ["ink-deep", "#04262c", "Sidebar"], ["primary", "#10b1c7", "Brand teal, focus ring"], ["mint", "#71ebe3", "Active icon in sidebar"],
-  ["adm-bg", "#f6f8f9", "Page background"], ["white", "#ffffff", "Cards"], ["adm-line", "#e2e8eb", "Borders"], ["adm-text-2", "#546468", "Secondary text"],
+const colours: [string, string, string][] = [
+  ["primary-deep", "#076170", "Primary buttons, active chips, active icons"], ["primary", "#10b1c7", "Brand teal, focus ring"], ["ink / ink-deep", "#10201f", "Text"], ["adm-text-2", "#4f5f59", "Secondary text"],
+  ["adm-bg", "#f5f6ee", "Page background (warm ivory)"], ["adm-surface-2", "#fafaf5", "Secondary surfaces, toolbars"], ["white", "#ffffff", "Data-heavy surfaces: tables, forms"], ["adm-line", "#e3e6dd", "Borders and dividers"],
+  ["adm-sage", "#e5efe5", "Sidebar, selected summary panels"], ["adm-sage-2", "#f0f5ee", "Table headers, pale green panels"], ["adm-active", "#cfe1ca", "Active navigation item"], ["adm-sage-accent", "#b9d0b5", "Accents and highlights"],
+  ["adm-butter", "#faf5e5", "Attention panels, pale butter tiles"], ["adm-yellow", "#f5ebcb", "Attention accents, count chips"], ["adm-hover", "#edf3ea", "Hover on rows and secondary buttons"], ["adm-yellow-line", "#eadfb6", "Borders on yellow surfaces"],
 ];
 const tones: [Tone, string, string][] = [["grey", "New, draft, inactive", "New"], ["blue", "In progress, assigned", "Confirmed"], ["amber", "Needs attention, pending", "Awaiting payment"], ["green", "Completed, paid, accepted", "Completed"], ["red", "Declined, failed, overdue", "Overdue"]];
 
@@ -33,6 +35,11 @@ export default async function StyleGuide() {
         <Section title="Colour">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {colours.map(([n, hex, use]) => <div key={n}><div className="h-14 rounded-lg border border-adm-line" style={{ background: hex }} /><p className="mt-1.5 text-[13px] font-semibold">{n}</p><p className="text-xs text-adm-text-2">{hex} · {use}</p></div>)}
+          </div>
+        </Section>
+        <Section title="Surfaces" description="White for data, sage for summaries, ivory for secondary sections, yellow for attention.">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {(["white", "ivory", "sage", "yellow"] as const).map(t => <Card key={t} tone={t} className="text-sm"><b className="capitalize">{t}</b><p className="mt-1 text-[13px] text-adm-text-2">{t === "white" ? "Tables, forms, data" : t === "ivory" ? "Secondary sections" : t === "sage" ? "Summary panels" : "Needs attention"}</p></Card>)}
           </div>
         </Section>
         <Section title="Typography" description="Fraunces for page titles only. Inter for everything else.">
@@ -57,7 +64,7 @@ export default async function StyleGuide() {
           </div>
         </Section>
         <Section title="Cards and KPI tiles">
-          <div className="grid gap-3 sm:grid-cols-3"><KpiTile label="Open requests" value={12} icon={CalendarCheck} /><KpiTile label="Customers" value={48} icon={Users} hint="Optional hint" /><Card className="text-sm">A plain card: 12px radius, subtle border, one shared shadow.</Card></div>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4"><KpiTile label="Open requests" value={12} icon={CalendarCheck} tone="sage" /><KpiTile label="Customers" value={48} icon={Users} tone="ivory" hint="Optional hint" /><KpiTile label="Approved cleaners" value={6} icon={Users} tone="green" /><KpiTile label="Collected" value="€30" icon={Users} tone="butter" /></div>
           <div className="mt-4"><DetailList items={[{ label: "Label", value: "Value" }, { label: "Empty value", value: "" }]} /></div>
         </Section>
         <Section title="Table" description="Compact rows, sticky headers, clickable rows. Stacked rows on phones." flush>

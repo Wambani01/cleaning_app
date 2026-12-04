@@ -36,14 +36,14 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       <PageHeader title="Payments" description="Memberships and cleaning hours charged to customers."
         actions={<ConfirmForm action={processDue} fields={{}} trigger="Process due payments (test)" triggerSize="md" title="Process due payments?"
           confirmLabel="Process payments" body="This charges every customer who has a saved test card and a payment that is due. No real money moves in test mode. Customers without a saved card are skipped." />} />
-      <p role="note" className="mb-6 flex items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"><Info size={18} aria-hidden="true" className="mt-0.5 shrink-0" /><span><b>TEST MODE.</b> Payments use a fake provider. No real money moves. Stripe replaces it later.</span></p>
+      <p role="note" className="mb-6 flex items-start gap-2 rounded-xl border border-adm-yellow-line bg-adm-butter px-4 py-3 text-sm text-tone-amber-fg"><Info size={18} aria-hidden="true" className="mt-0.5 shrink-0" /><span><b>TEST MODE.</b> Payments use a fake provider. No real money moves. Stripe replaces it later.</span></p>
       <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <KpiTile label="Collected" value={euro(totals.paid)} icon={Banknote} />
-        <KpiTile label="Due" value={euro(totals.due)} hint="Not yet paid" />
-        <KpiTile label="Failed attempts" value={totals.failed} />
+        <KpiTile label="Collected" value={euro(totals.paid)} icon={Banknote} tone="butter" />
+        <KpiTile label="Due" value={euro(totals.due)} hint="Not yet paid" tone="ivory" />
+        <KpiTile label="Failed attempts" value={totals.failed} tone="sage" />
       </div>
       <Card padded={false}>
-        <div className="grid gap-3 border-b border-adm-line p-4">
+        <div className="grid gap-3 rounded-t-xl border-b border-adm-line bg-adm-surface-2 p-4">
           <SearchInput action={BASE} q={p.q} placeholder="Search customer, receipt or description" keep={p.filter !== "all" ? { filter: p.filter } : {}} />
           <FilterChips active={p.filter} filtered={filtered} clearHref={BASE} chips={PAYMENT_FILTERS.map(f => ({ value: f, label: PAYMENT_FILTER_LABEL[f], count: counts[f], href: href({ filter: f, page: 1 }) }))} />
         </div>

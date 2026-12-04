@@ -33,7 +33,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
     <>
       <PageHeader title="Requests" description="Every cleaning customers have asked for. Open one to assign a cleaner, record a payment or update the status." />
       <Card padded={false}>
-        <div className="grid gap-3 border-b border-adm-line p-4">
+        <div className="grid gap-3 rounded-t-xl border-b border-adm-line bg-adm-surface-2 p-4">
           <SearchInput action={BASE} q={p.q} placeholder="Search customer, email or cleaner" keep={p.filter !== "open" ? { filter: p.filter } : {}} />
           <FilterChips active={p.filter} filtered={filtered} clearHref={BASE}
             chips={REQUEST_FILTERS.map(f => ({ value: f, label: REQUEST_FILTER_LABEL[f], count: counts[f], href: href({ filter: f, page: 1 }) }))} />
