@@ -21,7 +21,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     <main className="min-h-[70vh] bg-sand/60 py-10"><Container>
       <div role="status" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-3 text-sm">
         <span className="flex items-start gap-2"><ShieldCheck size={18} className="mt-0.5 flex-none text-amber-700" aria-hidden="true" /><span>You are viewing <b>{c.full_name}</b>&apos;s dashboard as an admin. Anything you answer here is answered for this cleaner.</span></span>
-        <Link href="/admin?tab=applications" className="font-semibold underline underline-offset-4">Back to cleaner applications</Link>
+        <Link href={`/admin/cleaners/${c.id}`} className="font-semibold underline underline-offset-4">Back to {c.full_name} (admin)</Link>
       </div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div><p className="text-sm font-bold uppercase tracking-wide text-primary-dark">Cleaner portal</p><h1 className="text-3xl font-bold">{c.full_name}</h1><p className="text-sm text-muted">{c.email} · {c.status.replace(/_/g, " ")}</p></div>

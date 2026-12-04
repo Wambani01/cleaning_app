@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/footer";
+import { PublicChrome } from "@/components/chrome";
 import { brandName, tagline } from "@/components/ui";
 
 const origin = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
@@ -27,9 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main" className="sr-only z-[60] rounded-full bg-white px-5 py-3 font-semibold text-ink-deep focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
-        <SiteHeader name={brandName} />
+        <PublicChrome><SiteHeader name={brandName} /></PublicChrome>
         <div id="main" tabIndex={-1} className="outline-none">{children}</div>
-        <SiteFooter />
+        <PublicChrome><SiteFooter /></PublicChrome>
       </body>
     </html>
   );

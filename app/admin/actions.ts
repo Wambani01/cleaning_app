@@ -20,7 +20,10 @@ export async function updateApplication(formData: FormData) {
   const notes = String(formData.get("notes") ?? "").slice(0, 4000);
   if (!/^[0-9a-f-]{36}$/i.test(id) || !(STATUSES as readonly string[]).includes(status)) throw new Error("Invalid input");
   await pool.query("update public.cleaner_applications set status = $1, notes = $2 where id = $3", [status, notes, id]);
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
+  // Pages that want feedback pass returnTo; the message then shows as a toast.
+  const returnTo = String(formData.get("returnTo") ?? "");
+  if (returnTo.startsWith("/admin")) redirect(`${returnTo}${returnTo.includes("?") ? "&" : "?"}msg=${encodeURIComponent("Cleaner updated.")}`);
 }
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -103,7 +106,7 @@ export async function cancelMembership(formData: FormData) {
 export async function updateRequest(formData: FormData) {
   if (!(await requireAdmin())) throw new Error("Not allowed");
   const id = String(formData.get("id") ?? ""), status = String(formData.get("status") ?? ""), notes = String(formData.get("adminNotes") ?? "").slice(0, 2000);
-  const returnTo = adminReturn(formData, "/admin?tab=requests");
+  const returnTo = adminReturn(formData, "/admin/requests");
   if (!UUID.test(id) || !(REQUEST_STATUSES as readonly string[]).includes(status)) throw new Error("Invalid input");
   if (status === "confirmed" || status === "completed") {
     const r = (await pool.query("select m.status as membership, r.cleaner_id, r.cleaner_response from public.cleaning_requests r left join public.customer_memberships m on m.waitlist_id = r.waitlist_id where r.id = $1", [id])).rows[0];
@@ -126,7 +129,7 @@ export async function assignRequestCleaner(formData: FormData) {
   const admin = await requireAdmin();
   if (!admin) throw new Error("Not allowed");
   const id = String(formData.get("id") ?? ""), cleanerId = String(formData.get("cleanerId") ?? ""), makeRegular = formData.get("makeRegular") === "on";
-  const returnTo = adminReturn(formData, "/admin?tab=requests");
+  const returnTo = adminReturn(formData, "/admin/requests");
   if (!UUID.test(id) || !UUID.test(cleanerId)) throw new Error("Invalid input");
   if (!(await pool.query("select 1 from public.cleaner_applications where id = $1 and status = 'approved'", [cleanerId])).rowCount) return backTo(returnTo, "That cleaner is not approved.");
   const client = await pool.connect();
@@ -152,7 +155,7 @@ export async function assignRequestCleaner(formData: FormData) {
 export async function setCleanerResponse(formData: FormData) {
   if (!(await requireAdmin())) throw new Error("Not allowed");
   const id = String(formData.get("id") ?? ""), answer = String(formData.get("answer") ?? "");
-  const returnTo = adminReturn(formData, "/admin?tab=requests");
+  const returnTo = adminReturn(formData, "/admin/requests");
   if (!UUID.test(id) || (answer !== "accept" && answer !== "decline")) throw new Error("Invalid input");
   const open = "r.cleaner_id is not null and r.status in ('requested','confirmed')";
   if (answer === "accept") await pool.query(`${ACCEPT_SQL} where r.id = $1 and ${open} and r.cleaner_response in ('pending','declined')`, [id]);
@@ -167,7 +170,7 @@ export async function processDue() {
   if (!admin) throw new Error("Not allowed");
   const r = await processDuePayments(admin.user.email);
   refreshAll();
-  backTo("/admin?tab=payments", `Processed due payments (test mode): ${r.charged} charged, ${r.failed} failed, ${r.skipped} skipped (no saved card).`);
+  backTo("/admin/payments", `Processed due payments (test mode): ${r.charged} charged, ${r.failed} failed, ${r.skipped} skipped (no saved card).`);
 }
 
 /**
@@ -199,5 +202,5 @@ export async function addCleaner(_p: AddCleanerState, f: FormData): Promise<AddC
        [`Added by admin ${admin.user.email} on ${todayAmsterdam()}.`, t("notes", 4000)].filter(Boolean).join(" ")]);
   } catch (e) { console.error("addCleaner failed", e instanceof Error ? e.message : e); return fail("Something went wrong on our side. Please try again."); }
   revalidatePath("/admin", "layout");
-  redirect(`/admin?tab=applications&status=${status}&msg=${encodeURIComponent(`${name} was added${status === "approved" ? ". You can now assign them to customers." : "."}`)}`);
+  redirect(`/admin/cleaners?filter=${status}&msg=${encodeURIComponent(`${name} was added${status === "approved" ? ". You can now assign them to customers." : "."}`)}`);
 }
