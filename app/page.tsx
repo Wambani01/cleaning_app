@@ -9,7 +9,7 @@ import { Checklist, CtaBand, FaqJsonLd, FaqList, Section, SectionTitle, Steps, t
 import { homeownerFaqs } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: { absolute: "Amsta Clean | Regular cleaners in Amsterdam, matched to your home" },
+  title: { absolute: "househelp | Regular cleaners in Amsterdam, matched to your home" },
   description: `Create a free account and request a vetted regular cleaner with a backup. You pay the ${price} membership with your first request, then ${hourlyRate} per hour. Cleaners: work independently with customers near you.`,
   alternates: { canonical: "/" },
 };
@@ -71,7 +71,7 @@ export default function Home() {
       </section>
 
       <Section id="why">
-        <SectionTitle eyebrow="Why Amsta Clean" title="Regular cleaning without the hassle of finding it." intro="We take care of the matching, the backup and the checks, so you can simply come home to a clean house." />
+        <SectionTitle eyebrow="Why househelp" title="Regular cleaning without the hassle of finding it." intro="We take care of the matching, the backup and the checks, so you can simply come home to a clean house." />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {why.map((f, i) => <Reveal key={f.t} delay={(i % 3) * 90}><Card icon={f.icon} className="h-full"><h3 className="mb-2 text-xl font-medium">{f.t}</h3><p className="leading-relaxed text-muted">{f.d}</p></Card></Reveal>)}
         </div>

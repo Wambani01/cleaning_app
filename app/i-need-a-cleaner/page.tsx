@@ -82,7 +82,7 @@ export default function INeedACleaner() {
           </Reveal>
           <Reveal delay={120}>
             <div className="h-full rounded-[2rem] bg-primary-deep p-8 text-white shadow-[0_30px_60px_-30px_rgba(4,38,44,.6)] sm:p-10">
-              <p className="mb-6 text-sm font-bold uppercase tracking-[0.14em] text-mint">With Amsta Clean</p>
+              <p className="mb-6 text-sm font-bold uppercase tracking-[0.14em] text-mint">With househelp</p>
               <ul className="grid gap-4">{after.map(t => <li key={t} className="flex items-start gap-3"><span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-mint/25 text-mint"><Check size={14} strokeWidth={3} aria-hidden="true" /></span>{t}</li>)}</ul>
             </div>
           </Reveal>

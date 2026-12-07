@@ -8,7 +8,7 @@ import { Section } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Questions about regular cleaning, or about working with Amsta Clean as a cleaner? Get in touch.",
+  description: "Questions about regular cleaning, or about working with househelp as a cleaner? Get in touch.",
   alternates: { canonical: "/contact" },
   openGraph: { images: [{ url: "/images/contact-hero.jpg", width: 1920, height: 1080, alt: "A cup of coffee and a phone on a sunlit window sill overlooking an Amsterdam canal" }] },
 };

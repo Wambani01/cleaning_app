@@ -34,7 +34,7 @@ export async function PayBody({ waitlistId, name, readOnly }: { waitlistId: stri
                 <li key={p.id} className="py-2.5">
                   <div className="flex justify-between gap-4"><span>{p.description}</span><b>{euro(p.amount_cents)}</b></div>
                   <p className={p.status === "succeeded" ? "text-muted" : "text-red-700"}>
-                    {p.status === "succeeded" ? `Paid ${formatDate(p.paid_at!.slice(0, 10))}${p.card_last4 ? ` with card ending ${p.card_last4}` : " (recorded by Amsta Clean)"}. Receipt ${p.receipt_no}` : `Failed: ${p.failure_reason}`}
+                    {p.status === "succeeded" ? `Paid ${formatDate(p.paid_at!.slice(0, 10))}${p.card_last4 ? ` with card ending ${p.card_last4}` : " (recorded by househelp)"}. Receipt ${p.receipt_no}` : `Failed: ${p.failure_reason}`}
                   </p>
                 </li>
               ))}

@@ -8,7 +8,7 @@ import { CtaBand, Section, SectionTitle } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: "Amsta Clean connects Amsterdam homeowners with vetted regular cleaners, and gives independent cleaners customers close to home.",
+  description: "househelp connects Amsterdam homeowners with vetted regular cleaners, and gives independent cleaners customers close to home.",
   alternates: { canonical: "/about" },
   openGraph: { images: [{ url: "/images/about-hero.jpg", width: 1920, height: 1080, alt: "An Amsterdam canal at golden hour" }] },
 };
@@ -25,7 +25,7 @@ export default function About() {
     <main>
       <Hero
         image="/images/about-hero.jpg" position="object-[30%_center] md:object-center"
-        eyebrow="About Amsta Clean"
+        eyebrow="About househelp"
         title={<>Regular cleaning, made <em className="font-normal italic text-mint">simple for Amsterdam.</em></>}
         text="We connect homeowners who want a cleaner they can rely on with independent cleaners who want steady work close to home."
       />
@@ -35,7 +35,7 @@ export default function About() {
           <SectionTitle eyebrow="What we do" title="A platform that brings two sides together." />
           <Reveal delay={100}>
             <div className="grid gap-5 text-lg leading-relaxed text-muted">
-              <p>Amsta Clean helps households in Amsterdam find affordable, reliable regular cleaners. Creating an account is free. With your first cleaning request you pay a membership that renews every 30 days, which gives you a vetted regular cleaner, a backup cleaner for the days your regular cleaner is unavailable, and breakage cover. You then pay an hourly rate for the cleaning.</p>
+              <p>househelp helps households in Amsterdam find affordable, reliable regular cleaners. Creating an account is free. With your first cleaning request you pay a membership that renews every 30 days, which gives you a vetted regular cleaner, a backup cleaner for the days your regular cleaner is unavailable, and breakage cover. You then pay an hourly rate for the cleaning.</p>
               <p>For cleaners, we are a way to find regular customers near home. Cleaners join as independent freelancers, choose their own days and hours, and we find the households and make the match.</p>
             </div>
           </Reveal>

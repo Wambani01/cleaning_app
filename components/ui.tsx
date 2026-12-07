@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 
-export const brandName = "Amsta Clean";
+export const brandName = "househelp";
 export const tagline = "Affordable regular cleaners in Amsterdam, with a backup and breakage cover.";
 export const slogan = "A spotless home, without the stress.";
 export const price = "€15";
@@ -66,9 +66,9 @@ export const inputClass = "w-full min-w-0 rounded-xl border border-line bg-white
 
 export function Input(props: ComponentProps<"input">) { return <input className={inputClass} {...props} />; }
 
-// TEMPORARY company details copied from lloydcleaningservices.nl. Replace with Amsta Clean's own before launch.
+// TEMPORARY company details copied from lloydcleaningservices.nl. Replace with househelp's own before launch.
 export const company = {
-  legalName: "Amsta Clean",
+  legalName: "househelp",
   address: "W. Dreesweg 145, Almere, the Netherlands",
   email: "enquiries@lloydcleaningservices.nl",
   phone: "",

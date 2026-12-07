@@ -46,7 +46,7 @@ export function AddCleanerForm() {
         </div>
       </Section>
       <div className="grid gap-4">
-        <label className="flex items-start gap-2 text-sm"><input type="checkbox" name="permission" className="mt-1 accent-primary-deep" required />The cleaner has agreed that Amsta Clean stores these details.</label>
+        <label className="flex items-start gap-2 text-sm"><input type="checkbox" name="permission" className="mt-1 accent-primary-deep" required />The cleaner has agreed that househelp stores these details.</label>
         <p className="text-[13px] text-adm-text-2">When this person later creates a cleaner account with the same email address, the account is linked to this record automatically.</p>
         {state.message && <p role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-tone-red-bg px-4 py-3 text-sm text-tone-red-fg"><AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />{state.message}</p>}
         <div><Button type="submit" variant="primary" disabled={pending}>{pending && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}{pending ? "Adding…" : "Add cleaner"}</Button></div>

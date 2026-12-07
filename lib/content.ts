@@ -17,7 +17,7 @@ export const homeownerFaqs: Faq[] = [
 ];
 
 export const cleanerFaqs: Faq[] = [
-  { q: "Am I an employee of Amsta Clean?", a: "No. You work as an independent freelancer (zzp). You run your own business, can work for other clients too, and invoice for your work. We explain how this works in the interview." },
+  { q: "Am I an employee of househelp?", a: "No. You work as an independent freelancer (zzp). You run your own business, can work for other clients too, and invoice for your work. We explain how this works in the interview." },
   { q: "How much will I earn?", a: "We explain the rates, how and when you are paid, and how invoicing works in the interview, so you can decide with all the facts. As a freelancer you are responsible for your own tax and insurance." },
   { q: "Does it cost anything to apply?", a: "You are not asked to pay anything to submit an application. We explain any conditions of working with us in the interview, before you decide." },
   { q: "How do I find customers?", a: "Once you are approved, we match you with households near you, as a regular cleaner or as a backup. You see your customers in your cleaner account." },

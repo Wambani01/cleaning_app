@@ -68,7 +68,7 @@ export default function WorkAsACleaner() {
         image="/images/apply-hero.jpg" position="object-[74%_center] md:object-center"
         eyebrow="For cleaners"
         title={<>Work as a cleaner, with <em className="font-normal italic text-mint">customers close to home.</em></>}
-        text="Join Amsta Clean as an independent cleaner. We find households in Amsterdam and match them with you, so you can spend your time doing what you do best."
+        text="Join househelp as an independent cleaner. We find households in Amsterdam and match them with you, so you can spend your time doing what you do best."
         footer={<p className="text-sm text-white/80">You are not asked to pay to apply.</p>}
       >
         <ButtonLink href="#apply-form">Work as a cleaner</ButtonLink>

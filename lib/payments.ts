@@ -27,7 +27,7 @@ export async function outstanding(db: Q, waitlistId: string): Promise<DueItem[]>
   const today = todayAmsterdam();
   const awaiting = (await db.query("select 1 from public.cleaning_requests where waitlist_id = $1 and status = 'awaiting_payment' limit 1", [waitlistId])).rowCount;
   const memberDue = m ? (m.status === "pending_payment" || m.status === "past_due" || (m.status === "active" && m.next && m.next <= today)) : !!awaiting;
-  if (memberDue) items.push({ key: "membership", kind: "membership", description: "Amsta Clean membership (30 days)", cents: MEMBERSHIP_CENTS });
+  if (memberDue) items.push({ key: "membership", kind: "membership", description: "househelp membership (30 days)", cents: MEMBERSHIP_CENTS });
   const due = (await db.query("select id, description, amount_cents from public.payments where waitlist_id = $1 and kind = 'cleaning' and status = 'due' order by created_at", [waitlistId])).rows;
   for (const d of due) items.push({ key: d.id, kind: "cleaning", description: d.description, cents: d.amount_cents, paymentId: d.id });
   return items;
@@ -41,11 +41,11 @@ async function receipt(db: Q) {
 /** Records a membership payment attempt and, if it succeeds, activates the membership. */
 async function settleMembership(db: PoolClient, waitlistId: string, charge: Charge, last4: string | null, provider: "fake" | "manual", by: string) {
   if (!charge.ok) {
-    await db.query("insert into public.payments (waitlist_id, kind, description, amount_cents, status, provider, card_last4, failure_reason, created_by) values ($1,'membership','Amsta Clean membership (30 days)',$2,'failed',$3,$4,$5,$6)", [waitlistId, MEMBERSHIP_CENTS, provider, last4, charge.reason, by]);
+    await db.query("insert into public.payments (waitlist_id, kind, description, amount_cents, status, provider, card_last4, failure_reason, created_by) values ($1,'membership','househelp membership (30 days)',$2,'failed',$3,$4,$5,$6)", [waitlistId, MEMBERSHIP_CENTS, provider, last4, charge.reason, by]);
     await db.query("update public.customer_memberships set status = 'past_due', updated_at = now() where waitlist_id = $1 and status = 'active' and next_billing_date <= $2", [waitlistId, todayAmsterdam()]);
     return;
   }
-  await db.query("insert into public.payments (waitlist_id, kind, description, amount_cents, status, provider, reference, card_last4, receipt_no, paid_at, created_by) values ($1,'membership','Amsta Clean membership (30 days)',$2,'succeeded',$3,$4,$5,$6,now(),$7)", [waitlistId, MEMBERSHIP_CENTS, provider, charge.reference, last4, await receipt(db), by]);
+  await db.query("insert into public.payments (waitlist_id, kind, description, amount_cents, status, provider, reference, card_last4, receipt_no, paid_at, created_by) values ($1,'membership','househelp membership (30 days)',$2,'succeeded',$3,$4,$5,$6,now(),$7)", [waitlistId, MEMBERSHIP_CENTS, provider, charge.reference, last4, await receipt(db), by]);
   await applyMembershipPayment(db, waitlistId, by);
 }
 

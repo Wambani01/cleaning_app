@@ -13,7 +13,7 @@ const steps: Record<string, { title: string; text: string }> = {
   contacted: { title: "We have contacted you", text: "Please reply to our message so we can arrange your video interview." },
   interview_scheduled: { title: "Video interview scheduled", text: "Check your email or phone for the date and the link." },
   documents_requested: { title: "Documents needed", text: "We will send you a secure link to upload your documents. Never send ID by email." },
-  approved: { title: "Approved", text: "Welcome to Amsta Clean. We will match you with your first customers." },
+  approved: { title: "Approved", text: "Welcome to househelp. We will match you with your first customers." },
   rejected: { title: "Not selected", text: "Thank you for applying. We are not able to offer you work at this time." },
 };
 

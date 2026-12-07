@@ -48,7 +48,7 @@ function Account({ email }: { email: string }) {
   );
 }
 
-const Brand = () => <Link href="/admin" className="flex items-center gap-2.5 px-3 font-heading text-lg font-semibold text-primary-deep"><Image src="/logo.svg" alt="" width={28} height={28} />Amsta Clean<span className="rounded bg-white/70 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-wider text-primary-deep">Admin</span></Link>;
+const Brand = () => <Link href="/admin" className="flex items-center gap-2.5 px-3 font-heading text-lg font-semibold text-primary-deep"><Image src="/logo.svg" alt="" width={28} height={28} />househelp<span className="rounded bg-white/70 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-wider text-primary-deep">Admin</span></Link>;
 
 /** Left sidebar on large screens. */
 export function AdminSidebar({ counts, email }: { counts: NavCounts; email: string }) {

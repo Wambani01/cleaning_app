@@ -24,7 +24,7 @@ export default function SignInHub() {
             <div className="flex flex-wrap gap-3"><Link href="/cleaner/sign-in" className="rounded-full bg-primary px-5 py-2.5 font-bold text-ink-deep hover:bg-mint">Sign in</Link><Link href="/cleaner/sign-up" className="rounded-full border border-line px-5 py-2.5 font-semibold hover:border-primary">Create account</Link></div>
           </Card>
         </div>
-        <p className="mt-8 flex items-center gap-2 text-sm text-muted"><Building2 size={16} aria-hidden="true" /> Amsta Clean staff? <Link className="text-primary-dark underline" href="/admin/sign-in">Admin sign-in</Link></p>
+        <p className="mt-8 flex items-center gap-2 text-sm text-muted"><Building2 size={16} aria-hidden="true" /> househelp staff? <Link className="text-primary-dark underline" href="/admin/sign-in">Admin sign-in</Link></p>
       </Container></div>
     </main>
   );
