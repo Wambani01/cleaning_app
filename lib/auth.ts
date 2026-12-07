@@ -1,6 +1,6 @@
 import "server-only";
 import { betterAuth } from "better-auth";
-import { APIError } from "better-auth/api";
+import { APIError, getOAuthState } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { pool } from "@/lib/db";
 
@@ -13,6 +13,14 @@ export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL || vercelHosts[0] || "http://localhost:3000",
   trustedOrigins: [...vercelHosts, "http://localhost:3000"],
   emailAndPassword: { enabled: true, minPasswordLength: 10, autoSignIn: true },
+  // Sign in with Google. Only switched on when GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set in the environment.
+  // Signing in never creates an account by itself: only the "Sign up with Google" buttons request a sign-up.
+  socialProviders: process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+    ? { google: { clientId: process.env.GOOGLE_CLIENT_ID, clientSecret: process.env.GOOGLE_CLIENT_SECRET, disableImplicitSignUp: true, prompt: "select_account" as const } }
+    : {},
+  // A Google account is never merged into an existing password account automatically: nobody verifies email addresses
+  // for password sign-ups, so merging would let someone pre-register another person's address and keep access.
+  account: { accountLinking: { enabled: false } },
   user: {
     additionalFields: {
       // Which portal the account belongs to. Sign-up may choose customer or cleaner only (enforced in the hook below).
@@ -24,7 +32,9 @@ export const auth = betterAuth({
       create: {
         before: async user => {
           // Nobody can create an admin through sign-up, whatever they send. Admins are promoted in the database.
-          const role = (user as { role?: string }).role;
+          let role = (user as { role?: string }).role;
+          // With Google, the portal the person signed up from travels with the OAuth state. Only customer or cleaner are accepted below.
+          try { const st = (await getOAuthState()) as { role?: unknown } | null; if (typeof st?.role === "string") role = st.role; } catch { /* not an OAuth sign-up */ }
           // Only emails on the owner's ADMIN_EMAILS list (an environment variable set in Vercel) become admins, and only when
           // the account is created. Remove the variable again once the admin has signed up.
           const allowed = (process.env.ADMIN_EMAILS ?? "").split(",").map(e => e.trim().toLowerCase()).filter(Boolean);

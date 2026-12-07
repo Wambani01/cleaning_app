@@ -6,6 +6,7 @@ import { Container, hourlyRate, price } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { Checklist } from "@/components/sections";
 import { SignUpForm } from "@/components/auth-forms";
+import { GoogleButton } from "@/components/google-button";
 
 export const metadata: Metadata = {
   title: "Create your free account",
@@ -41,7 +42,7 @@ export default function Join() {
             <div className="rounded-[2rem] bg-white p-7 shadow-[0_40px_80px_-40px_rgba(4,38,44,.5)] sm:p-10" id="start">
               <h2 className="mb-1 text-2xl font-medium">Create your free account</h2>
               <p className="mb-6 text-sm text-muted">Takes about two minutes.</p>
-              <Suspense><SignUpForm portal="customer" withAddress /></Suspense>
+              <div className="grid gap-4"><GoogleButton portal="customer" mode="signup" /><Suspense><SignUpForm portal="customer" withAddress /></Suspense></div>
             </div>
           </Reveal>
         </div>

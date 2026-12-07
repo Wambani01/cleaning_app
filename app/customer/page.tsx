@@ -14,7 +14,7 @@ export default async function CustomerHome() {
   const c = await loadCustomerByEmail(session.user.email);
   return (
     <CustomerShell name={session.user.name} email={session.user.email} current="/customer">
-      {c ? <OverviewBody c={c} today={todayAmsterdam()} base="/customer" /> : <Card hover={false}><h2 className="mb-2 text-xl font-medium">We need your address</h2><p className="mb-4 text-muted">Your account is free, but we need your address and phone number before you can make a cleaning request.</p><ButtonLink href="/join">Add my details</ButtonLink></Card>}
+      {c ? <OverviewBody c={c} today={todayAmsterdam()} base="/customer" /> : <Card hover={false}><h2 className="mb-2 text-xl font-medium">We need your address</h2><p className="mb-4 text-muted">Your account is free, but we need your address and phone number before you can make a cleaning request.</p><ButtonLink href="/customer/details">Add my details</ButtonLink></Card>}
     </CustomerShell>
   );
 }
