@@ -37,6 +37,7 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
   const ref = `#${id.slice(0, 8).toUpperCase()}`;
   const dateLong = formatDate(r.requested_date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const asg = (await pool.query("select regular_cleaner_id, backup_cleaner_id from public.customer_assignments where waitlist_id = $1", [r.customer_id])).rows[0] as { regular_cleaner_id: string; backup_cleaner_id: string | null } | undefined;
+  const backup = asg?.backup_cleaner_id ? (await pool.query("select id, full_name from public.cleaner_applications where id = $1 and status = 'approved'", [asg.backup_cleaner_id])).rows[0] as { id: string; full_name: string } | undefined : undefined;
   const showPanel = panel === "reassign" && open;
   const candidates = showPanel ? await candidatesFor(r.r_postcode ?? r.postcode) : [];
   const hidden = (status: string) => ({ id, status, adminNotes: r.admin_notes ?? "", returnTo: here });
@@ -100,7 +101,11 @@ export default async function RequestPage({ params, searchParams }: { params: Pr
             {r.cleaner_id && r.cleaner_response ? (
               <div className="grid gap-3">
                 <div><Link href={`/admin/cleaners/${r.cleaner_id}`} className="font-semibold text-primary-deep hover:underline">{r.cleaner_name}</Link><div className="mt-1.5"><ResponseBadge response={r.cleaner_response} /></div></div>
-                {r.cleaner_response === "declined" && <p className="rounded-lg bg-tone-red-bg px-3 py-2 text-[13px] text-tone-red-fg">Declined{r.decline_reason ? `: ${r.decline_reason}` : "."} Choose another cleaner with Reassign.</p>}
+                {r.cleaner_response === "declined" && <p className="rounded-lg bg-tone-red-bg px-3 py-2 text-[13px] text-tone-red-fg">Declined{r.decline_reason ? `: ${r.decline_reason}` : "."} Choose another cleaner with Reassign{backup && backup.id !== r.cleaner_id ? `, or offer it to the customer's backup, ${backup.full_name}` : ""}.</p>}
+                {open && r.cleaner_response === "declined" && backup && backup.id !== r.cleaner_id && (
+                  <ConfirmForm action={assignRequestCleaner} fields={{ id, cleanerId: backup.id, returnTo: here }} trigger={`Offer to backup (${backup.full_name.split(" ")[0]})`} triggerVariant="primary" title={`Offer this cleaning to ${backup.full_name}?`} confirmLabel="Offer to backup"
+                    body={<>{backup.full_name}, the customer&apos;s backup cleaner, will be asked to accept the cleaning on {dateLong} at {r.start_time}.</>} />
+                )}
                 <div className="flex flex-wrap gap-2">
                   {r.cleaner_phone && <Button href={`tel:${r.cleaner_phone}`} size="sm" icon={Phone}>Call cleaner</Button>}
                   <Button href={`/admin/cleaners/${r.cleaner_id}/view`} size="sm" icon={Eye}>View as cleaner</Button>

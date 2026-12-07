@@ -41,6 +41,7 @@ export async function assignCleaner(formData: FormData) {
   if (!ok.rowCount) return back(waitlistId, "That cleaner is not approved.");
   if (!(await pool.query("select 1 from public.customer_waitlist where id = $1", [waitlistId])).rowCount) throw new Error("Unknown customer");
 
+  let sent = 0;
   if (role === "regular") {
     const cur = (await pool.query("select backup_cleaner_id from public.customer_assignments where waitlist_id = $1", [waitlistId])).rows[0];
     if (cur?.backup_cleaner_id === cleanerId) return back(waitlistId, "This cleaner is already the backup. Choose a different cleaner or remove the backup first.");
@@ -49,14 +50,22 @@ export async function assignCleaner(formData: FormData) {
        on conflict (waitlist_id) do update set regular_cleaner_id = excluded.regular_cleaner_id, assigned_by = excluded.assigned_by, updated_at = now()`,
       [waitlistId, cleanerId, admin.user.email],
     );
+    // Requests that have no cleaner yet, or whose cleaner has not answered or declined, now go to the new regular cleaner.
+    // A request a cleaner already accepted stays with that cleaner.
+    sent = (await pool.query(
+      `update public.cleaning_requests set cleaner_id = $2, cleaner_response = 'pending', cleaner_responded_at = null, decline_reason = null, updated_at = now()
+        where waitlist_id = $1 and status in ('requested','awaiting_payment') and requested_date >= $3
+          and (cleaner_id is null or cleaner_response in ('pending','declined'))
+          and not (cleaner_id is not distinct from $2 and cleaner_response = 'pending')`,
+      [waitlistId, cleanerId, todayAmsterdam()])).rowCount ?? 0;
   } else {
     const cur = (await pool.query("select regular_cleaner_id from public.customer_assignments where waitlist_id = $1", [waitlistId])).rows[0];
     if (!cur) return back(waitlistId, "Assign a regular cleaner first, then a backup.");
     if (cur.regular_cleaner_id === cleanerId) return back(waitlistId, "The backup must be a different cleaner than the regular cleaner.");
     await pool.query("update public.customer_assignments set backup_cleaner_id = $2, assigned_by = $3, updated_at = now() where waitlist_id = $1", [waitlistId, cleanerId, admin.user.email]);
   }
-  revalidatePath("/admin");
-  back(waitlistId, role === "regular" ? "Regular cleaner assigned." : "Backup cleaner assigned.");
+  refreshAll();
+  back(waitlistId, role === "regular" ? `Regular cleaner assigned.${sent ? ` ${sent} open request${sent === 1 ? " was" : "s were"} sent to them to accept.` : ""}` : "Backup cleaner assigned.");
 }
 
 /** Remove the backup only (what = "backup"), or the whole assignment (what = "all"). */
@@ -132,11 +141,13 @@ export async function assignRequestCleaner(formData: FormData) {
   const returnTo = adminReturn(formData, "/admin/requests");
   if (!UUID.test(id) || !UUID.test(cleanerId)) throw new Error("Invalid input");
   if (!(await pool.query("select 1 from public.cleaner_applications where id = $1 and status = 'approved'", [cleanerId])).rowCount) return backTo(returnTo, "That cleaner is not approved.");
+  let waiting = false;
   const client = await pool.connect();
   try {
     await client.query("begin");
-    const r = (await client.query("select waitlist_id from public.cleaning_requests where id = $1 and status in ('requested','awaiting_payment','confirmed') for update", [id])).rows[0];
+    const r = (await client.query("select waitlist_id, status from public.cleaning_requests where id = $1 and status in ('requested','awaiting_payment','confirmed') for update", [id])).rows[0];
     if (!r) { await client.query("rollback"); return backTo(returnTo, "This request is no longer open."); }
+    waiting = r.status === "awaiting_payment";
     // The new cleaner must answer again. A confirmed cleaning goes back to "requested" until they accept.
     await client.query("update public.cleaning_requests set cleaner_id = $2, cleaner_response = 'pending', cleaner_responded_at = null, decline_reason = null, status = case when status = 'confirmed' then 'requested' else status end, updated_at = now() where id = $1", [id, cleanerId]);
     const asg = (await client.query("select regular_cleaner_id, backup_cleaner_id from public.customer_assignments where waitlist_id = $1", [r.waitlist_id])).rows[0];
@@ -148,7 +159,7 @@ export async function assignRequestCleaner(formData: FormData) {
     await client.query("commit");
   } catch (e) { await client.query("rollback").catch(() => {}); throw e; } finally { client.release(); }
   refreshAll();
-  backTo(returnTo, "Cleaner assigned. They have been asked to accept the request.");
+  backTo(returnTo, waiting ? "Cleaner assigned. They will see the request, and can accept it, once the customer has paid." : "Cleaner assigned. They have been asked to accept the request.");
 }
 
 /** Admin records the cleaner's answer after speaking to them (for example by phone). */
