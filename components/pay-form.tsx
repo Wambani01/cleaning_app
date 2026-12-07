@@ -6,11 +6,12 @@ import { TEST_CARDS, formatCardNumber } from "@/lib/fake-payments";
 
 const initial: FormState = { ok: false, message: "" };
 
-export function PayForm({ total, name }: { total: string; name: string }) {
+export function PayForm({ total, name, redirectTo }: { total: string; name: string; redirectTo?: string }) {
   const [state, action, pending] = useActionState(payNow, initial);
   const [num, setNum] = useState("4242 4242 4242 4242");
   return (
     <form action={action} className="grid gap-4" aria-label="Pay with a test card">
+      {redirectTo && <input type="hidden" name="redirectTo" value={redirectTo} />}
       <Field label="Name on card"><Input name="name" defaultValue={name} autoComplete="off" required /></Field>
       <Field label="Card number (test cards only)"><Input name="number" inputMode="numeric" autoComplete="off" value={num} onChange={e => setNum(formatCardNumber(e.target.value))} required /></Field>
       <div className="grid grid-cols-2 gap-4">

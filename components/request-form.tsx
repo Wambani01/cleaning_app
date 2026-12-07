@@ -1,5 +1,6 @@
 "use client";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { createRequest, type FormState } from "@/app/customer/actions";
 import { Field, inputClass } from "@/components/ui";
 import { BATHROOM_OPTIONS, BEDROOM_OPTIONS, MAX_WINDOWS, PROPERTY_TYPES, TASKS, checkDetails } from "@/lib/request-details";
@@ -38,7 +39,13 @@ export function RequestForm({ defaults, quick, today, min, max, adminCustomerId,
   // React clears a form after a server action finishes, even when the server refused it. So the action is sent by hand
   // (the typed answers stay when something goes wrong) and the form is cleared only after a request was accepted.
   const formRef = useRef<HTMLFormElement>(null);
-  useEffect(() => { if (state.ok) { formRef.current?.reset(); setTasks([]); } }, [state]);
+  const router = useRouter();
+  useEffect(() => {
+    if (!state.ok) return;
+    formRef.current?.reset(); setTasks([]);
+    // The first request still needs the membership payment, so go straight to the payment step.
+    if (state.needsPayment && payHref) router.push(payHref);
+  }, [state, payHref, router]);
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -118,13 +125,7 @@ export function RequestForm({ defaults, quick, today, min, max, adminCustomerId,
         <Field label="Anything else? (optional)"><textarea name="notes" rows={3} maxLength={1000} className={inputClass} placeholder="For example: how to get in, parking, rooms to focus on" /></Field>
       </Section>
 
-      {good && state.needsPayment && payHref && (
-        <div className="rounded-3xl border border-orange-300 bg-orange-50 p-5">
-          <p className="font-bold">One more step: pay €15 to get a cleaner assigned.</p>
-          <p className="mb-3 text-sm text-muted">Your request is saved. Once the membership is paid, we assign your regular cleaner and a backup, and the booking is confirmed when your cleaner accepts.</p>
-          <a href={payHref} className="inline-block rounded-full bg-primary px-6 py-3 font-bold text-ink-deep shadow-[0_10px_28px_-10px_rgba(16,177,199,.95)] transition hover:bg-mint">Pay €15 now</a>
-        </div>
-      )}
+      {good && state.needsPayment && payHref && <p role="status" className="rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 text-sm font-semibold">Request saved. Taking you to the last step, paying your membership…</p>}
       {msg && <p role="status" className={`rounded-2xl border px-4 py-3 text-sm ${good ? "border-primary/40 bg-primary/10" : "border-red-300 bg-red-50 text-red-800"}`}>{msg}</p>}
       <div><button disabled={pending} className="rounded-full bg-primary px-8 py-3.5 text-lg font-bold text-ink-deep shadow-[0_10px_28px_-10px_rgba(16,177,199,.95)] transition hover:bg-mint disabled:opacity-60">{pending ? "Sending…" : "Send cleaning request"}</button></div>
     </form>

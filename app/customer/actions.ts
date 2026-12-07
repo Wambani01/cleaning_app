@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { pool } from "@/lib/db";
 import { getSession } from "@/lib/admin";
 import { RULES, addDays, checkSchedule, firstOnOrAfter, formatDate, todayAmsterdam, FREQUENCIES, type Frequency } from "@/lib/scheduling";
@@ -85,5 +86,7 @@ export async function payNow(_p: FormState, f: FormData): Promise<FormState> {
   if (!card.ok) return fail(card.message);
   const res = await payOutstanding(row.id, card, f.get("save") === "on", "customer");
   refresh(); revalidatePath("/customer/pay");
+  // After the first payment the customer is taken to the "payment received" step. Only a fixed customer page is accepted.
+  if (res.ok && val(f, "redirectTo", 60) === "/customer/pay?paid=1") redirect("/customer/pay?paid=1");
   return res;
 }
